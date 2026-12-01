@@ -26,8 +26,8 @@ import { fileURLToPath } from 'node:url';
 export const APPROVED_ACTIONS = new Map([
   ['actions/checkout', 'd23441a48e516b6c34aea4fa41551a30e30af803'],
   ['gitleaks/gitleaks-action', 'e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e'],
-  ['github/codeql-action/init', '33d7b85da1a04171e211befe2c739303b9a4c066'],
-  ['github/codeql-action/analyze', '33d7b85da1a04171e211befe2c739303b9a4c066']
+  ['github/codeql-action/init', '915412ff23e8b7659517e607487dbeae018f2934'],
+  ['github/codeql-action/analyze', '915412ff23e8b7659517e607487dbeae018f2934']
 ]);
 
 export const APPROVED_REUSABLE_WORKFLOWS = new Map([
