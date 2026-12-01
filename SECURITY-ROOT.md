@@ -1,6 +1,6 @@
 # USS release trust root
 
-**Status:** USS is active on `main` at commit `f584ab95b6e06ca8c326cdf4d94f761b8ed5fdda` (PR #14 merged, advancing from the initial provisional baseline commit `1bb8a6ef04006b0030c989ca8029f2a0d4f70407`), with unsigned `1.0.0` version preparation staged on `release/v1.0.0`. The owner's public verification key and SSH allowed-signers entry are published. The signed SHA-256 release manifest and signed `v1.0.0` release tag remain pending owner execution. Provisional use is not cryptographic release verification; see [OPERATING-MODE.md](OPERATING-MODE.md).
+**Status:** USS v1.0.0 was published on 2026-11-30 from release commit `cdcc31aae0ecf471b918db26ed3ce8b1a5c1e37c`. The annotated `v1.0.0` tag resolves to that exact commit and GitHub reports its SSH signature as verified (`valid`) for the published owner signing identity. The release includes five compiled bundles plus `SHA256SUMS` and `SHA256SUMS.sig`. The SHA-256 digest of the published `SHA256SUMS` asset is `1a67d19fde976b299878651dfd308cdd3898033dfc14ccd981810f751c588f49`. Consumers must still independently compare the signing-key fingerprint with an out-of-band trusted value, verify the detached manifest signature, and verify all bundle digests before relying on the release. The earlier provisional activation mode is historical only; see [OPERATING-MODE.md](OPERATING-MODE.md).
 
 This document describes the trust anchor for official Universal Security Standard (USS) releases. It is not, by itself, a cryptographic trust anchor: consumers must compare the fingerprint below with an independently trusted source and verify the signed checksum manifest before relying on repository policy.
 
@@ -149,7 +149,7 @@ All actions and reusable workflows in `.github/workflows/` are pinned to immutab
 - `actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803`: official release commit for GitHub Checkout action.
 - `actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38`: official release commit for Node.js setup action.
 - `gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e`: official release commit for Gitleaks action.
-- `github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066` and `analyze@33d7b85da1a04171e211befe2c739303b9a4c066`: official CodeQL v4.39.3 action commits.
+- `github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934` and `analyze@915412ff23e8b7659517e607487dbeae018f2934`: official CodeQL v4.39.5 action commits (verified against the upstream `github/codeql-action` v4.39.5 tag).
 - `semgrep/semgrep:1.186.0@sha256:25251de66c3b0fdea1c1c519bbc130170349f3da79edd517335b847f30d3c493`: official Semgrep immutable image digest.
 
 ## Release signing procedure
