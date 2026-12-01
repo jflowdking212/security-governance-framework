@@ -1347,11 +1347,11 @@ function validateUssValidationWorkflow(parsed) {
     }
   }
 
-  assert.equal(steps[0].uses, 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803', 'uss-validation.yml checkout must use the approved pinned action');
+  assert.equal(steps[0].uses, 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1', 'uss-validation.yml checkout must use the approved pinned action');
   assertExactObject(steps[0].with, { 'persist-credentials': false }, 'uss-validation.yml checkout inputs');
   assert.equal(steps[0].env, undefined, 'uss-validation.yml checkout step must not define env');
 
-  assert.equal(steps[1].uses, 'actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38', 'uss-validation.yml setup-node must use the approved pinned action');
+  assert.equal(steps[1].uses, 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1', 'uss-validation.yml setup-node must use the approved pinned action');
 
   const moduleDriftStep = steps[4];
   assert.ok(!moduleDriftStep.run.includes('|| true'), 'Module drift gate must not suppress errors');
@@ -1411,7 +1411,7 @@ function validateSecurityScansWorkflow(parsed, label = 'security-scans.yml', con
   const gitleaksSteps = gitleaksJob.steps || [];
   assert.equal(gitleaksSteps.length, 3, label + ' Gitleaks job must contain exactly checkout, config guard and scan steps');
   const gitleaksCheckout = gitleaksSteps[0];
-  assert.equal(gitleaksCheckout.uses, 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803', label + ' Gitleaks checkout must use the approved pinned action');
+  assert.equal(gitleaksCheckout.uses, 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1', label + ' Gitleaks checkout must use the approved pinned action');
   assertExactObject(gitleaksCheckout.with, { 'fetch-depth': 0, 'persist-credentials': false }, label + ' Gitleaks checkout inputs');
   assert.equal(gitleaksCheckout.env, undefined, label + ' Gitleaks checkout must not define env');
   assertScannerConfigGuard(gitleaksSteps[1], label + ' Gitleaks', consumerTemplate);
@@ -1436,7 +1436,7 @@ function validateSecurityScansWorkflow(parsed, label = 'security-scans.yml', con
   const semgrepSteps = semgrepJob.steps || [];
   assert.equal(semgrepSteps.length, 3, label + ' Semgrep job must contain exactly checkout, config guard and scan steps');
   const semgrepCheckout = semgrepSteps[0];
-  assert.equal(semgrepCheckout.uses, 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803', label + ' Semgrep checkout must use the approved pinned action');
+  assert.equal(semgrepCheckout.uses, 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1', label + ' Semgrep checkout must use the approved pinned action');
   assertExactObject(semgrepCheckout.with, { 'persist-credentials': false }, label + ' Semgrep checkout inputs');
   assert.equal(semgrepCheckout.env, undefined, label + ' Semgrep checkout must not define env');
   assertScannerConfigGuard(semgrepSteps[1], label + ' Semgrep', consumerTemplate);
@@ -1474,15 +1474,15 @@ function validateSecurityScansWorkflow(parsed, label = 'security-scans.yml', con
   const codeqlSteps = codeqlJob.steps || [];
   assert.equal(codeqlSteps.length, 3, label + ' CodeQL must contain checkout, init and analyze steps');
   const codeqlCheckout = codeqlSteps[0];
-  assert.equal(codeqlCheckout.uses, 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803', label + ' CodeQL checkout must use the approved pinned action');
+  assert.equal(codeqlCheckout.uses, 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1', label + ' CodeQL checkout must use the approved pinned action');
   assertExactObject(codeqlCheckout.with, { 'persist-credentials': false }, label + ' CodeQL checkout inputs');
   assert.equal(codeqlCheckout.env, undefined, label + ' CodeQL checkout must not define env');
   const codeqlInit = codeqlSteps[1];
-  assert.equal(codeqlInit.uses, 'github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066', label + ' CodeQL init action must remain pinned');
+  assert.equal(codeqlInit.uses, 'github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934', label + ' CodeQL init action must remain pinned');
   assertExactObject(codeqlInit.with, { languages: 'javascript-typescript, actions', 'build-mode': 'none' }, label + ' CodeQL init inputs');
   assert.equal(codeqlInit.env, undefined, label + ' CodeQL init must not define env');
   const codeqlAnalyze = codeqlSteps[2];
-  assert.equal(codeqlAnalyze.uses, 'github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066', label + ' CodeQL analyze action must remain pinned');
+  assert.equal(codeqlAnalyze.uses, 'github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934', label + ' CodeQL analyze action must remain pinned');
   assert.equal(codeqlAnalyze.with, undefined, label + ' CodeQL analyze must not receive unapproved inputs');
   assert.equal(codeqlAnalyze.env, undefined, label + ' CodeQL analyze must not define env');
   if (!consumerTemplate) assertNoCodeQLConfigOverrides(ROOT);
@@ -2536,13 +2536,13 @@ test('finding F2: consumer validator rejects third-party actions pinned to valid
 
   // Third-party substitute with valid 40-char SHA
   const maliciousCheckout = YAML.parse(text);
-  maliciousCheckout.jobs.secrets.steps[0].uses = 'malicious/checkout@d23441a48e516b6c34aea4fa41551a30e30af803';
-  assert.throws(() => validateConsumerWorkflowStructure(maliciousCheckout), /must use pinned action 'actions\/checkout@d23441a48e516b6c34aea4fa41551a30e30af803'/);
+  maliciousCheckout.jobs.secrets.steps[0].uses = 'malicious/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1';
+  assert.throws(() => validateConsumerWorkflowStructure(maliciousCheckout), /must use pinned action 'actions\/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'/);
 
   // Approved action name with unapproved SHA
   const unapprovedShaCheckout = YAML.parse(text);
   unapprovedShaCheckout.jobs.secrets.steps[0].uses = 'actions/checkout@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
-  assert.throws(() => validateConsumerWorkflowStructure(unapprovedShaCheckout), /must use pinned action 'actions\/checkout@d23441a48e516b6c34aea4fa41551a30e30af803'/);
+  assert.throws(() => validateConsumerWorkflowStructure(unapprovedShaCheckout), /must use pinned action 'actions\/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'/);
 
   // Malicious secret scanner substitute
   const maliciousGitleaks = YAML.parse(text);
@@ -2551,8 +2551,8 @@ test('finding F2: consumer validator rejects third-party actions pinned to valid
 
   // Malicious CodeQL init substitute
   const maliciousCodeql = YAML.parse(text);
-  maliciousCodeql.jobs.codeql.steps[1].uses = 'attacker/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066';
-  assert.throws(() => validateConsumerWorkflowStructure(maliciousCodeql), /must use pinned action 'github\/codeql-action\/init@33d7b85da1a04171e211befe2c739303b9a4c066'/);
+  maliciousCodeql.jobs.codeql.steps[1].uses = 'attacker/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934';
+  assert.throws(() => validateConsumerWorkflowStructure(maliciousCodeql), /must use pinned action 'github\/codeql-action\/init@915412ff23e8b7659517e607487dbeae018f2934'/);
 
   // Malicious OSV reusable workflow substitute
   const maliciousOsv = YAML.parse(text);
@@ -4424,7 +4424,7 @@ test('A2-02: first-party workflow validators reject trigger filter bypasses, neg
   assert.throws(() => validateSecurityScansWorkflow(codeqlSparseCheckout), /CodeQL checkout inputs must match the exact approved configuration/);
 
   const ussHijackCheckout = YAML.parse(read('uss-validation.yml'));
-  ussHijackCheckout.jobs.validate.steps[0].uses = 'actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38';
+  ussHijackCheckout.jobs.validate.steps[0].uses = 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1';
   assert.throws(() => validateUssValidationWorkflow(ussHijackCheckout), /step 0 does not match required step sequence/);
 
   const ussCheckoutEnv = YAML.parse(read('uss-validation.yml'));
