@@ -2,11 +2,27 @@
 
 USS is policy that agents obey, so a changed or compromised copy changes agent behaviour. Treat it like a security-critical dependency. Read [SECURITY-ROOT.md](SECURITY-ROOT.md) before adopting a new revision. USS cannot authenticate itself; the expected commit and signing key must come from an independently trusted source.
 
-## Owner-authorised provisional activation (interim operating mode)
+## Current signed release pin: v1.0.0
 
-The signed v1.0.0 release ceremony is still pending. To avoid holding the security architecture idle, the owner may explicitly authorise a provisional operational baseline for named Jay Bliss Tech projects.
+The official v1.0.0 release was published on 2026-11-30. Its annotated signed tag resolves to release commit `cdcc31aae0ecf471b918db26ed3ce8b1a5c1e37c`, and GitHub reports the tag signature as valid. The release's published `SHA256SUMS` asset has SHA-256 digest `1a67d19fde976b299878651dfd308cdd3898033dfc14ccd981810f751c588f49`.
 
-This mode is an acknowledged trust trade-off, not a replacement for signed release verification.
+Use the following values when preparing a consumer pin, after independently confirming the signing-key fingerprint through an owner-controlled channel:
+
+- version=`1.0.0`
+- tag=`v1.0.0`
+- commit=`cdcc31aae0ecf471b918db26ed3ce8b1a5c1e37c`
+- repository=`https://github.com/jflowdking212/security-governance-framework`
+- sha256sums_sha256=`1a67d19fde976b299878651dfd308cdd3898033dfc14ccd981810f751c588f49`
+- signing_key_fingerprint=`SHA256:zfXCAflnGbD1984rV8kabaPj92UyXIs0gCVsIspIX/o`
+- trust_mode=`signed-release`
+
+The tag's GitHub signature status and the uploaded asset digests are useful publication evidence, but they do not replace consumer-side detached-signature and checksum verification. Follow the mandatory trust-bootstrap sequence below before reading or executing the vendored policy.
+
+## Historical owner-authorised provisional activation (retained for audit)
+
+This section documents the temporary provisional mode used before v1.0.0 was signed and published. It is retained to explain historical consumer pins and must not be used for new adoption or updates. New consumers must use the signed-release pin above and complete the mandatory trust bootstrap below.
+
+The provisional mode was an acknowledged trust trade-off, not a replacement for signed release verification.
 
 1. The owner supplies the exact official repository URL and immutable 40-character commit SHA through a channel independent of the consuming checkout.
 2. The consuming project records that pin in a protected `.uss-version` file, for example using current `main` (`f584ab95b6e06ca8c326cdf4d94f761b8ed5fdda`; initial operational activation began at `1bb8a6ef04006b0030c989ca8029f2a0d4f70407`):
@@ -21,7 +37,7 @@ This mode is an acknowledged trust trade-off, not a replacement for signed relea
 4. Vendor the exact snapshot in the consuming repository and protect .uss-version, vendor/uss/AGENTS.md, vendor/uss/KERNEL.md, vendor/uss/manifest.json, .github/workflows/ and project security configuration with owner-controlled review.
 5. Agents may read the pinned policy, resolve task modules and run the pinned repository tools. Every report must identify the provisional trust state and exact commit.
 6. Do not call the baseline cryptographically signed, certified, or independently authenticated. Do not use provisional adoption to waive P0/P1 findings, bypass evidence requirements, or authorise production deployment.
-7. When the signed release is ready, replace the provisional pin through a reviewed update and complete the full signature/checksum verification below.
+7. This provisional procedure is closed. For all new adoption and future updates, use the exact signed release commit and complete the mandatory signature/checksum verification below.
 
 If the exact owner pin cannot be independently confirmed, do not adopt the copy. Mark trust UNKNOWN / NOT VERIFIED.
 
