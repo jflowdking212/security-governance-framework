@@ -24,7 +24,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const APPROVED_ACTIONS = new Map([
-  ['actions/checkout', 'd23441a48e516b6c34aea4fa41551a30e30af803'],
+  ['actions/checkout', '3d3c42e5aac5ba805825da76410c181273ba90b1'],
   ['gitleaks/gitleaks-action', 'e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e'],
   ['github/codeql-action/init', '915412ff23e8b7659517e607487dbeae018f2934'],
   ['github/codeql-action/analyze', '915412ff23e8b7659517e607487dbeae018f2934']
