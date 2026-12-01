@@ -1478,11 +1478,11 @@ function validateSecurityScansWorkflow(parsed, label = 'security-scans.yml', con
   assertExactObject(codeqlCheckout.with, { 'persist-credentials': false }, label + ' CodeQL checkout inputs');
   assert.equal(codeqlCheckout.env, undefined, label + ' CodeQL checkout must not define env');
   const codeqlInit = codeqlSteps[1];
-  assert.equal(codeqlInit.uses, 'github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066', label + ' CodeQL init action must remain pinned');
+  assert.equal(codeqlInit.uses, 'github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934', label + ' CodeQL init action must remain pinned');
   assertExactObject(codeqlInit.with, { languages: 'javascript-typescript, actions', 'build-mode': 'none' }, label + ' CodeQL init inputs');
   assert.equal(codeqlInit.env, undefined, label + ' CodeQL init must not define env');
   const codeqlAnalyze = codeqlSteps[2];
-  assert.equal(codeqlAnalyze.uses, 'github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066', label + ' CodeQL analyze action must remain pinned');
+  assert.equal(codeqlAnalyze.uses, 'github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934', label + ' CodeQL analyze action must remain pinned');
   assert.equal(codeqlAnalyze.with, undefined, label + ' CodeQL analyze must not receive unapproved inputs');
   assert.equal(codeqlAnalyze.env, undefined, label + ' CodeQL analyze must not define env');
   if (!consumerTemplate) assertNoCodeQLConfigOverrides(ROOT);
@@ -2551,8 +2551,8 @@ test('finding F2: consumer validator rejects third-party actions pinned to valid
 
   // Malicious CodeQL init substitute
   const maliciousCodeql = YAML.parse(text);
-  maliciousCodeql.jobs.codeql.steps[1].uses = 'attacker/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066';
-  assert.throws(() => validateConsumerWorkflowStructure(maliciousCodeql), /must use pinned action 'github\/codeql-action\/init@33d7b85da1a04171e211befe2c739303b9a4c066'/);
+  maliciousCodeql.jobs.codeql.steps[1].uses = 'attacker/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934';
+  assert.throws(() => validateConsumerWorkflowStructure(maliciousCodeql), /must use pinned action 'github\/codeql-action\/init@915412ff23e8b7659517e607487dbeae018f2934'/);
 
   // Malicious OSV reusable workflow substitute
   const maliciousOsv = YAML.parse(text);
